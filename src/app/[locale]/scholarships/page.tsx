@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("scholarships");
   return {
     title: t("title"),
-    description: "Search and browse scholarships available in Cambodia",
+    description: "Search and browse scholarships for Cambodian students",
   };
 }
 
