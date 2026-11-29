@@ -13,7 +13,10 @@ export default async function RootLayout({
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
         <meta name="theme-color" content="#3b82f6" />
-        <link rel="icon" href="/favicon.ico" />
+        {/* アイコンは src/app/favicon.ico・icon.png・apple-icon.png から Next.js が自動で
+            <link rel="icon"> を出す（URLに「?favicon.xxxx」の印が付くので、画像を
+            差し替えるとブラウザも新しいものを取りに行く）。ここで "/favicon.ico" を
+            直接書くと、ブラウザが覚えている古いアイコンが使われ続けるので書かない。 */}
       </head>
       <body className="flex min-h-screen flex-col bg-background font-sans antialiased">
         {children}
