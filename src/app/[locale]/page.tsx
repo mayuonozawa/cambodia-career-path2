@@ -26,7 +26,7 @@ export default async function HomePage() {
         <div className="relative w-full">
           <Image
             src="/images/hero-banner.webp"
-            alt="Cambodia Career Path - Find Your Future"
+            alt="BrightDoorHub - Find your scholarship, choose your school"
             width={1920}
             height={960}
             priority

@@ -11,11 +11,11 @@ import { NavigationTracker } from "@/components/ui/NavigationTracker";
 // ① メタデータの設定
 export const metadata: Metadata = {
   title: {
-    default: "BrightDoorHub | Cambodia Career Path",
+    default: "BrightDoorHub | Find Your Scholarship, Choose Your School",
     template: "%s | BrightDoorHub",
   },
   description:
-    "Find scholarships, universities, and vocational schools in Cambodia. Discover your future path with BrightDoorHub.",
+    "Free scholarships, universities, and vocational schools for Cambodian students — all in one place. Find your scholarship and choose your school with BrightDoorHub.",
   keywords: [
     "Cambodia", "scholarships", "universities", "vocational schools",
     "education", "អាហារូបករណ៍", "សាកលវិទ្យាល័យ",
@@ -23,8 +23,8 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "BrightDoorHub",
-    title: "BrightDoorHub",
-    description: "Find scholarships, universities, and vocational schools in Cambodia",
+    title: "BrightDoorHub | Find Your Scholarship, Choose Your School",
+    description: "Free scholarships, universities, and vocational schools for Cambodian students — all in one place.",
   },
 };
 
