@@ -6,9 +6,10 @@ import { createClient } from "@/lib/supabase/server";
 // 以前は "8+" "11+" と手書きの数字で、実際の掲載件数（2026年11月時点で奨学金26件）
 // より小さく表示されていた。ここでは Supabase の件数をそのまま数えて出す。
 //
-// 数え方は sitemap.ts と同じく is_active = true のものだけ。
-// 奨学金一覧（/scholarships）の「◯件」とも一致する。
+// 奨学金は is_active = true のものだけ数える（奨学金一覧の「◯件」と一致する）。
 // 学校は大学（universities）と職業訓練校（vocational_schools）の合計。
+// この2つのテーブルには is_active 列がないので、全件を数える
+// （大学一覧・職業訓練校一覧のページも全件を表示している）。
 
 // 分野の数はトップページの「Fields of Study」に並べている8つと同じ数。
 const FIELDS_COUNT = 8;
@@ -28,12 +29,10 @@ async function fetchCounts(): Promise<StatsValues> {
         .eq("is_active", true),
       supabase
         .from("universities")
-        .select("id", { count: "exact", head: true })
-        .eq("is_active", true),
+        .select("id", { count: "exact", head: true }),
       supabase
         .from("vocational_schools")
-        .select("id", { count: "exact", head: true })
-        .eq("is_active", true),
+        .select("id", { count: "exact", head: true }),
     ]);
 
     const schoolsKnown =
