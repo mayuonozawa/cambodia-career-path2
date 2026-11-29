@@ -28,8 +28,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [{ data: scholarships }, { data: universities }, { data: schools }] =
     await Promise.all([
       supabase.from("scholarships").select("id, updated_at").eq("is_active", true),
-      supabase.from("universities").select("id, updated_at").eq("is_active", true),
-      supabase.from("vocational_schools").select("id, updated_at").eq("is_active", true),
+      supabase.from("universities").select("id, updated_at"),
+      supabase.from("vocational_schools").select("id, updated_at"),
     ]);
 
   const scholarshipRoutes: MetadataRoute.Sitemap = (scholarships ?? []).flatMap((s) =>
